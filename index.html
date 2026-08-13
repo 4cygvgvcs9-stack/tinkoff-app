@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тинькофф Банк</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка приложения -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Тинькофф Банк</h1>
+                <p class="subtitle">MyBank</p>
+            </div>
+        </header>
+
+        <!-- Карточка баланса -->
+        <div class="card-section">
+            <div class="card">
+                <div class="card-header">
+                    <span>Счёт</span>
+                    <span class="card-type">💳 Дебетовая карта</span>
+                </div>
+                <div class="card-number">
+                    •••• •••• •••• 4891
+                </div>
+                <div class="card-info">
+                    <div class="cardholder">
+                        <span class="label">Владелец</span>
+                        <span class="value">User Account</span>
+                    </div>
+                    <div class="expiry">
+                        <span class="label">Действительна до</span>
+                        <span class="value">12/28</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Баланс -->
+            <div class="balance-section">
+                <div class="balance-label">Ваш баланс</div>
+                <div class="balance-amount">
+                    <span id="balanceValue">50 000</span>
+                    <span class="currency">₽</span>
+                </div>
+                <button class="edit-btn" onclick="toggleEditMode()">✏️ Редактировать баланс</button>
+            </div>
+
+            <!-- Редактирование баланса -->
+            <div class="edit-section" id="editSection" style="display: none;">
+                <div class="edit-form">
+                    <label for="newBalance">Новый баланс:</label>
+                    <input 
+                        type="number" 
+                        id="newBalance" 
+                        placeholder="Введите сумму"
+                        class="input-field"
+                    >
+                    <div class="edit-buttons">
+                        <button class="btn-save" onclick="saveBalance()">Сохранить</button>
+                        <button class="btn-cancel" onclick="toggleEditMode()">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Функции -->
+        <div class="features-section">
+            <h2>Операции</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">💸</div>
+                    <div class="feature-name">Переводы</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-name">Платежи</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-name">Депозиты</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-name">Настройки</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- История операций -->
+        <div class="history-section">
+            <h2>История операций</h2>
+            <div class="history-list">
+                <div class="history-item">
+                    <div class="history-info">
+                        <div class="history-title">Зарплата</div>
+                        <div class="history-date">13 августа, 14:30</div>
+                    </div>
+                    <div class="history-amount positive">+50 000₽</div>
+                </div>
+                <div class="history-item">
+                    <div class="history-info">
+                        <div class="history-title">Покупка в магазине</div>
+                        <div class="history-date">12 августа, 11:15</div>
+                    </div>
+                    <div class="history-amount negative">-2 500₽</div>
+                </div>
+                <div class="history-item">
+                    <div class="history-info">
+                        <div class="history-title">Оплата услуг</div>
+                        <div class="history-date">11 августа, 09:45</div>
+                    </div>
+                    <div class="history-amount negative">-1 200₽</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
